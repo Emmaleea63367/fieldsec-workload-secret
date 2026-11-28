@@ -1,0 +1,137 @@
+{
+  "jobs": [
+    [
+      "close",
+      "vendor-temp",
+      "finalize"
+    ],
+    [
+      "refund",
+      "staff",
+      "refund"
+    ],
+    [
+      "balance",
+      "staff",
+      "list"
+    ]
+  ],
+  "keys": [
+    [
+      "old",
+      [
+        "finalize",
+        "refund",
+        "list"
+      ],
+      "active"
+    ],
+    [
+      "legacy",
+      [
+        "list"
+      ],
+      "active"
+    ]
+  ],
+  "capacity": 2,
+  "instances": [
+    [
+      "t1",
+      "close",
+      "old",
+      "accepted"
+    ],
+    [
+      "s1",
+      "refund",
+      "old",
+      "unknown"
+    ],
+    [
+      "s2",
+      "balance",
+      "legacy",
+      "draining"
+    ],
+    [
+      "s3",
+      "refund",
+      null,
+      "queued"
+    ]
+  ],
+  "events": [
+    [
+      4,
+      "deauthorize",
+      "vendor-temp"
+    ],
+    [
+      7,
+      "issue",
+      "new",
+      [
+        "refund",
+        "list"
+      ],
+      "capacity-denied"
+    ],
+    [
+      10,
+      "complete",
+      "s2",
+      "legacy"
+    ],
+    [
+      12,
+      "revoke",
+      "legacy",
+      "confirmed"
+    ],
+    [
+      13,
+      "issue",
+      "new",
+      [
+        "refund",
+        "list"
+      ],
+      "issued"
+    ],
+    [
+      17,
+      "accept",
+      "new",
+      "refund",
+      "unknown"
+    ],
+    [
+      19,
+      "complete",
+      "t1",
+      "old"
+    ],
+    [
+      20,
+      "accept",
+      "new",
+      "list",
+      "confirmed"
+    ]
+  ],
+  "endpoints": {
+    "finalize": "partner-ops",
+    "refund": "partner-pay",
+    "list": "partner-ledger"
+  },
+  "scopes": {
+    "staff": [
+      "refund",
+      "list"
+    ],
+    "vendor-temp": [
+      "finalize"
+    ]
+  }
+}
