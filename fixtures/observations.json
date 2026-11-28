@@ -118,6 +118,32 @@
       "new",
       "list",
       "confirmed"
+    ],
+    [
+      21,
+      "revoke",
+      "old",
+      "unknown"
+    ],
+    [
+      24,
+      "accept",
+      "new",
+      "refund",
+      "confirmed"
+    ],
+    [
+      26,
+      "revoke",
+      "old",
+      "confirmed"
+    ],
+    [
+      27,
+      "partner-result",
+      "s1",
+      "old",
+      "accepted"
     ]
   ],
   "endpoints": {
