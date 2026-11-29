@@ -1,15 +1,7 @@
-import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
+import { readFeed, sampleUrl } from './lib/feed.mjs'
 
-export const sampleUrl = new URL('../fixtures/observations.json', import.meta.url)
-
-export async function readFeed(location = sampleUrl) {
-  const data = JSON.parse(await readFile(location, 'utf8'))
-  if (data === null || typeof data !== 'object' || Array.isArray(data)) {
-    throw new TypeError('观测资料必须是 JSON 对象')
-  }
-  return data
-}
+export { readFeed, sampleUrl }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
